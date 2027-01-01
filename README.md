@@ -94,6 +94,23 @@ Restart OpenCode and run `opencode mcp list` to check the connection. See the [O
 
 Follow the [OpenClaw setup guide](https://docs.openclaw.ai/tools/parallel-search) to install the Parallel plugin, then set `tools.web.search.provider` to `parallel-free`. No Parallel account or API key is needed.
 
+### Agent Foundation (a13n)
+
+In the Service Console, open **Connections → New connection** and select the built-in **Parallel Search** preset (`https://mcp.parallel.ai/mcp`, no authentication required).
+
+For Harness UI, save this configuration as `mcp/parallel.yaml`:
+
+```yaml
+schema_version: "2"
+kind: mcp_server
+id: mcp-parallel
+name: Parallel Search
+transport:
+  url: https://mcp.parallel.ai/mcp
+```
+
+See the [Agent Foundation Parallel Search setup](https://a13n.dev/integrations/#parallel) for Console, `service.toml`, and Harness UI snippets.
+
 ### Cursor, VS Code, and other clients
 
 Use this remote MCP server URL:
